@@ -1,0 +1,18 @@
+[
+  {
+    "groups": [
+      "orchard",
+      "testing"
+    ],
+    "scope": "core",
+    "allowed": false
+  },
+  {
+    "groups": [
+      "shipping",
+      "testing"
+    ],
+    "scope": "cache",
+    "allowed": true
+  }
+]

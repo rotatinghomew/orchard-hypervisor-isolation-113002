@@ -1,0 +1,181 @@
+{
+  "facts": {
+    "hosts": [
+      {
+        "host": "hv-a",
+        "boot": "a4",
+        "capacity": 32,
+        "cpus": [
+          {
+            "cpu": 0,
+            "core": 2,
+            "cache": "x"
+          },
+          {
+            "cpu": 1,
+            "core": 2,
+            "cache": "x"
+          },
+          {
+            "cpu": 2,
+            "core": 3,
+            "cache": "y"
+          },
+          {
+            "cpu": 3,
+            "core": 3,
+            "cache": "y"
+          }
+        ]
+      },
+      {
+        "host": "hv-b",
+        "boot": "b1",
+        "capacity": 32,
+        "cpus": [
+          {
+            "cpu": 0,
+            "core": 2,
+            "cache": "m"
+          },
+          {
+            "cpu": 1,
+            "core": 2,
+            "cache": "m"
+          },
+          {
+            "cpu": 2,
+            "core": 3,
+            "cache": "m"
+          },
+          {
+            "cpu": 3,
+            "core": 4,
+            "cache": "n"
+          }
+        ]
+      },
+      {
+        "host": "hv-c",
+        "boot": "c1",
+        "capacity": 16,
+        "cpus": [
+          {
+            "cpu": 0,
+            "core": 1,
+            "cache": null
+          },
+          {
+            "cpu": 1,
+            "core": 2,
+            "cache": null
+          }
+        ]
+      }
+    ],
+    "guests": [
+      {
+        "guest": "g-main",
+        "host": "hv-a",
+        "boot": "a4",
+        "cpus": [
+          0,
+          1
+        ],
+        "memory": 8,
+        "group": "orchard",
+        "scope": "cache",
+        "state": "running"
+      },
+      {
+        "guest": "g-route",
+        "host": "hv-a",
+        "boot": "a4",
+        "cpus": [
+          2
+        ],
+        "memory": 8,
+        "group": "shipping",
+        "scope": "core",
+        "state": "running"
+      },
+      {
+        "guest": "g-staging",
+        "host": "hv-b",
+        "boot": "b1",
+        "cpus": [
+          3
+        ],
+        "memory": 8,
+        "group": "testing",
+        "scope": "thread",
+        "state": "running"
+      }
+    ],
+    "trust": [
+      {
+        "groups": [
+          "orchard",
+          "testing"
+        ],
+        "scope": "core",
+        "allowed": true
+      },
+      {
+        "groups": [
+          "shipping",
+          "testing"
+        ],
+        "scope": "cache",
+        "allowed": true
+      }
+    ],
+    "offers": [
+      {
+        "request": "offer-1",
+        "group": "orchard",
+        "cpu_count": 2,
+        "mem": 8,
+        "scope": "cache",
+        "fallback": "wait"
+      },
+      {
+        "request": "offer-2",
+        "group": "shipping",
+        "cpu_count": 1,
+        "mem": 4,
+        "scope": "core",
+        "fallback": "partial"
+      },
+      {
+        "request": "offer-3",
+        "group": "warehouse",
+        "cpu_count": 2,
+        "mem": 12,
+        "scope": "host",
+        "fallback": "wait"
+      }
+    ]
+  },
+  "resources": {
+    "g-main": {
+      "revision": 1,
+      "body": "bGl2ZSBodi1hIGE0"
+    },
+    "g-route": {
+      "revision": 1,
+      "body": "bGl2ZSBodi1hIGE0"
+    },
+    "g-staging": {
+      "revision": 1,
+      "body": "bGl2ZSBodi1iIGIx"
+    }
+  },
+  "actions": [
+    "reserve-host",
+    "launch-guest",
+    "quiesce-guest",
+    "move-guest",
+    "release-host"
+  ]
+}
